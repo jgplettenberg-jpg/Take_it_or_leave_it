@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josephine von Plettenberg — Lebenslauf</title>
+<style>
+  /* ==========================================================
+     FARBEN & GRUNDEINSTELLUNGEN
+     Hier kannst du die komplette Farbwelt der Seite ändern.
+     ========================================================== */
+  :root{
+    --bg:#0b0b0d;              /* Hintergrund der ganzen Seite (fast schwarz) */
+    --sidebar:#000000;          /* Hintergrund der linken Seitenleiste */
+    --surface:#161616;          /* Hintergrund von Kacheln/Karten */
+    --surface-hover:#222530;    /* Hintergrund beim Hovern/aktiven Zeilen */
+    --text:#ffffff;             /* Haupttextfarbe */
+    --text-dim:#a7a7a7;         /* etwas hellerer Grauton für Nebentext */
+    --text-faint:#6a6a6a;       /* sehr blasser Grauton für Labels */
+    --cobalt:#1E3A8A;           /* Kobaltblau — Verlauf oben, Spotify-Code-Hintergrund */
+    --cobalt-deep:#0f1f52;      /* dunkleres Kobaltblau — Start des Hintergrund-Verlaufs */
+    --accent:#DBFF00;           /* Akzentfarbe Gelb — Buttons, aktive Zustände, Fortschrittsbalken */
+    --accent-ink:#101018;       /* dunkle Schrift-/Icon-Farbe, die auf der gelben Akzentfarbe verwendet wird */
+    --divider:#2a2a2a;          /* Trennlinien */
+    --radius:8px;               /* Eckenrundung der großen Kacheln */
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+ 
+  /* ==========================================================
+     GESAMTLAYOUT: 3 Spalten (links / Mitte / rechts) + unten die Leiste
+     ========================================================== */
+  .app{
+    display:grid;
+    grid-template-columns:240px 1fr 420px; /* Sidebar | Hauptbereich | rechte Spalte */
+    grid-template-rows:1fr auto;
+    height:100vh;
+    gap:8px;
+    padding:8px;
+  }
+ 
+  /* ---------- LINKE SEITENLEISTE ---------- */
+  .sidebar{
+    grid-row:1;
+    background:var(--sidebar);
+    border-radius:var(--radius);
+    padding:20px 12px;
+    overflow-y:auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 12px 24px;}
+  .brand-mark{width:32px;height:32px;border-radius:50%;background:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent-ink);
+    font-size:13px;flex-shrink:0;}
+  .brand-name{font-weight:700;font-size:14px;letter-spacing:.2px;}
+  .brand-sub{font-size:11px;color:var(--text-faint);}
+  .nav{list-style:none;margin:0;padding:0;}
+  .nav-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-faint);padding:12px 12px 8px;}
+ 
+  /* Jeder Reiter hat jetzt links ein kleines "Playlist-Cover" (Thumbnail) */
+  .nav button{all:unset;display:flex;align-items:center;gap:12px;width:100%;padding:7px 10px;
+    border-radius:6px;color:var(--text-dim);font-size:14px;cursor:pointer;
+    border-left:3px solid transparent;}
+  .nav button:hover{color:var(--text);background:var(--surface-hover);}
+  .nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .nav button.active{color:var(--text);background:var(--surface);font-weight:700;border-left-color:var(--accent);}
+  .nav-thumb{width:36px;height:36px;border-radius:4px;object-fit:cover;flex-shrink:0;
+    box-shadow:0 2px 6px rgba(0,0,0,.4);}
+ 
+  /* ---------- MITTE: Playlist-Header + Tracklist (= dein Lebenslauf) ---------- */
+  .main{
+    grid-row:1;
+    background:linear-gradient(180deg, var(--cobalt-deep) 0%, var(--surface) 340px);
+    border-radius:var(--radius);
+    overflow-y:auto;
+    padding:28px 32px 40px;
+  }
+  .playlist-header{display:flex;align-items:flex-end;gap:22px;margin-bottom:22px;}
+  .cover{width:170px;height:170px;border-radius:6px;
+    box-shadow:0 20px 40px rgba(0,0,0,.55);
+    flex-shrink:0;object-fit:cover;display:block;}
+  .ph-eyebrow{font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px;}
+  .ph-title{font-size:42px;font-weight:900;margin:0 0 12px;line-height:1.05;letter-spacing:-1px;}
+  .ph-meta{font-size:13px;color:var(--text-dim);}
+  .ph-meta b{color:var(--text);font-weight:700;}
+  .about-line{color:var(--text-dim);font-size:14px;max-width:640px;margin:14px 0 0;line-height:1.55;}
+ 
+  .toolbar{display:flex;align-items:center;gap:20px;margin-bottom:8px;}
+  .play-btn{all:unset;width:56px;height:56px;border-radius:50%;background:var(--accent);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    box-shadow:0 8px 20px rgba(219,255,0,.35);}
+  .play-btn:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+  .play-btn svg{width:22px;height:22px;fill:var(--accent-ink);}
+ 
+  .scan-card{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .scan-card img{width:150px;border-radius:4px;background:var(--cobalt);padding:2px;}
+  .scan-label{font-size:10px;color:var(--text-faint);text-align:center;text-transform:uppercase;letter-spacing:.5px;margin-top:4px;}
+ 
+  .track-list-head{display:grid;grid-template-columns:32px 1fr 210px 130px 24px;gap:16px;
+    padding:0 12px 8px;border-bottom:1px solid var(--divider);color:var(--text-faint);
+    font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+  .track-list{list-style:none;margin:0;padding:0;}
+ 
+  /* Jede Zeile + ihr Dropdown-Inhalt stecken zusammen in einem <li> */
+  .track-item{border-radius:6px;overflow:hidden;}
+  .track{display:grid;grid-template-columns:32px 1fr 210px 130px 24px;gap:16px;align-items:center;
+    padding:10px 12px;cursor:pointer;}
+  .track:hover, .track-item.open .track{background:var(--surface-hover);}
+  .track .idx{color:var(--text-faint);font-size:14px;}
+  .track-item.open .idx{color:var(--accent);}
+  .track-main{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .track-title{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .track-item.open .track-title{color:var(--accent);}
+  .track-sub{font-size:12px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .track-tag{font-size:12px;color:var(--text-dim);}
+  .track-dur{font-size:13px;color:var(--text-dim);text-align:right;}
+  .track-chevron{width:16px;height:16px;color:var(--text-faint);transition:transform .2s ease;justify-self:end;}
+  .track-item.open .track-chevron{transform:rotate(180deg);color:var(--accent);}
+ 
+  /* Der ausklappbare Dropdown-Bereich unter jeder Zeile */
+  .track-detail{display:none;padding:2px 12px 20px 60px;color:var(--text-dim);font-size:14px;line-height:1.7;}
+  .track-item.open .track-detail{display:block;}
+  .track-detail ul{margin:0;padding-left:18px;}
+  .track-detail ul li{margin-bottom:8px;}
+ 
+  /* ---------- RECHTS: feste Box mit deiner echten Spotify-Playlist ---------- */
+  .queue{grid-row:1;background:var(--surface);border-radius:var(--radius);padding:28px;overflow-y:auto;}
+  .queue h3{font-size:20px;margin:0 0 4px;}
+  .queue .queue-sub{font-size:13px;color:var(--text-faint);margin-bottom:20px;}
+ 
+  .playlist-box{background:var(--surface-hover);border-radius:10px;padding:20px;}
+  .playlist-box-head{display:flex;gap:14px;align-items:center;margin-bottom:16px;}
+  .playlist-box-cover{width:64px;height:64px;border-radius:6px;object-fit:cover;flex-shrink:0;}
+  .playlist-box-title{font-size:18px;font-weight:800;margin:0 0 3px;}
+  .playlist-box-sub{font-size:13px;color:var(--text-faint);}
+  .pl-track{display:flex;justify-content:space-between;gap:10px;padding:8px 0;
+    border-bottom:1px solid var(--divider);font-size:14px;}
+  .pl-track:last-child{border-bottom:none;}
+  .pl-track-name{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pl-track-artist{color:var(--text-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;max-width:42%;text-align:right;}
+  .pl-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    margin-top:16px;padding:12px;border-radius:22px;background:var(--accent);color:var(--accent-ink);
+    font-weight:700;font-size:14px;text-decoration:none;}
+  .pl-open:hover{filter:brightness(1.05);}
+ 
+  /* ---------- RECHTS: Instagram-Karte (Reel + Profil-Link) ---------- */
+  .insta-box{background:var(--surface-hover);border-radius:10px;padding:20px;margin-top:20px;}
+  .insta-box-title{font-size:18px;font-weight:800;margin:0 0 3px;}
+  .insta-box-sub{font-size:13px;color:var(--text-faint);margin-bottom:16px;}
+  .insta-embed-wrap{border-radius:8px;overflow:hidden;background:#000;min-height:200px;}
+  .insta-profile-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    margin-top:16px;padding:12px;border-radius:22px;background:transparent;color:var(--text);
+    font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--divider);}
+  .insta-profile-link:hover{border-color:var(--accent);color:var(--accent);}
+ 
+  /* ---------- UNTEN: Now-Playing-Leiste ---------- */
+  .now-playing{grid-column:1 / -1;grid-row:2;background:var(--surface);border-radius:var(--radius);
+    padding:10px 18px;display:flex;align-items:center;gap:18px;}
+  .np-info{display:flex;align-items:center;gap:12px;width:280px;min-width:0;}
+  .np-cover{width:44px;height:44px;border-radius:4px;flex-shrink:0;object-fit:cover;display:block;}
+  .np-text{min-width:0;}
+  .np-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .np-sub{font-size:11px;color:var(--text-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .np-transport{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .np-controls{display:flex;align-items:center;gap:18px;}
+  .np-controls button{all:unset;color:var(--text-dim);cursor:pointer;display:flex;}
+  .np-controls button:hover{color:var(--text);}
+  .np-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  .np-play{width:30px;height:30px;border-radius:50%;background:var(--text);display:flex;align-items:center;justify-content:center;}
+  .np-play svg{width:13px;height:13px;fill:var(--accent-ink);}
+  .np-bar-row{display:flex;align-items:center;gap:8px;width:100%;max-width:560px;}
+  .np-time{font-size:11px;color:var(--text-faint);width:34px;}
+  .np-time.end{text-align:right;}
+  .np-track-wrap{flex:1;height:4px;background:var(--divider);border-radius:2px;position:relative;}
+  .np-progress{position:absolute;left:0;top:0;height:100%;background:var(--accent);border-radius:2px;width:0%;transition:width .4s ease;}
+  .np-right{width:280px;display:flex;justify-content:flex-end;}
+  .equalizer{display:flex;align-items:flex-end;gap:2px;height:16px;}
+  .equalizer span{width:3px;background:var(--accent);border-radius:1px;animation:bounce 1s ease-in-out infinite;}
+  .equalizer span:nth-child(2){animation-delay:.2s;}
+  .equalizer span:nth-child(3){animation-delay:.4s;}
+  .paused .equalizer span{animation-play-state:paused;height:3px !important;}
+  @keyframes bounce{0%,100%{height:4px;}50%{height:16px;}}
+  @media (prefers-reduced-motion:reduce){.equalizer span{animation:none;height:8px;}}
+ 
+  /* ---------- RESPONSIVE: kleinere Bildschirme ---------- */
+  @media (max-width:1300px){
+    .app{grid-template-columns:210px 1fr 340px;}
+  }
+  @media (max-width:1050px){
+    .app{grid-template-columns:190px 1fr;}
+    .queue{display:none;} /* rechte Spalte auf Tablet/Handy ausblenden */
+  }
+  @media (max-width:720px){
+    .app{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;height:auto;min-height:100vh;}
+    .sidebar{grid-row:1;display:flex;overflow-x:auto;padding:12px;}
+    .sidebar .brand{display:none;}
+    .nav{display:flex;gap:8px;}
+    .nav-label{display:none;}
+    .nav button{white-space:nowrap;}
+    .main{grid-row:2;}
+    .playlist-header{flex-wrap:wrap;}
+    .scan-card{margin-left:0;}
+    .now-playing{flex-wrap:wrap;}
+    .np-right{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+ 
+  <!-- ==========================================================
+       LINKE SEITENLEISTE
+       Name/Untertitel hier direkt im HTML ändern.
+       Die Kategorien-Buttons (inkl. kleinem Cover-Thumbnail) werden
+       weiter unten im <script>-Teil aus der Liste "categories" erzeugt.
+       ========================================================== -->
+  <nav class="sidebar" aria-label="Lebenslauf-Kategorien">
+    <div class="brand">
+      <div class="brand-mark">JP</div>
+      <div>
+        <div class="brand-name">Josephine von Plettenberg</div>
+        <div class="brand-sub">Bewerbungs-Playlist</div>
+      </div>
+    </div>
+    <div class="nav-label">Bibliothek</div>
+    <ul class="nav" id="nav"></ul>
+  </nav>
+ 
+  <!-- ==========================================================
+       MITTE: Cover, Titel, Tracklist mit Dropdowns
+       ========================================================== -->
+  <main class="main">
+    <div class="playlist-header">
+ 
+      <!-- COVERBILD: lade dein eigenes Bild z.B. als "cover.jpg" in
+           denselben GitHub-Ordner wie diese Datei hoch und trage den
+           Dateinamen hier ein (Groß-/Kleinschreibung muss passen!). -->
+      <img class="cover" src="cover.jpg" alt="Albumcover">
+ 
+      <div>
+        <div class="ph-eyebrow">PLAYLIST</div>
+        <!-- DEIN NAME -->
+        <h1 class="ph-title">Josephine von Plettenberg</h1>
+        <!-- KURZE ZEILE UNTER DEM NAMEN -->
+        <div class="ph-meta"><b>Werkstudentin</b> · M.Sc. Strategy &amp; Digital Business, ESCP · <span id="trackCount"></span> Titel</div>
+        <!-- KURZBESCHREIBUNG / ABOUT-TEXT -->
+        <p class="about-line">M.Sc. Strategy and Digital Business (ESCP Berlin/Paris, Ø 1,3) und B.Sc. Economics (Uni Bonn). Erfahrung aus Strategieberatung, E-Commerce, wissenschaftlicher Forschung und jahrelangem Kundenkontakt im Event- &amp; Musikbereich.</p>
+      </div>
+ 
+      <!-- SPOTIFY-CODE: lade dein Code-Bild z.B. als "spotify-code.png"
+           in denselben Ordner hoch und trage den Dateinamen hier ein. -->
+      <div class="scan-card">
+        <div>
+          <img src="spotify-code.png" alt="Spotify Code zur Playlist Take it or leave it.">
+          <div class="scan-label">Scan for playlist</div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="toolbar">
+      <button class="play-btn" id="playToggle" aria-label="Wiedergabe starten/pausieren">
+        <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+ 
+    <div class="track-list-head">
+      <span>#</span><span>Titel</span><span>Album</span><span style="text-align:right;">Zeitraum</span><span></span>
+    </div>
+    <!-- Diese Liste wird automatisch aus dem "tracks"-Array unten befüllt.
+         Klick auf eine Zeile klappt die Stichpunkte direkt darunter auf. -->
+    <ul class="track-list" id="trackList"></ul>
+  </main>
+ 
+  <!-- ==========================================================
+       RECHTS: feste Box mit deiner echten Spotify-Playlist
+       ========================================================== -->
+  <aside class="queue" aria-label="Playlist">
+    <h3>Meine Playlist</h3>
+    <div class="queue-sub">Zum Reinhören für Plattenfirmen</div>
+ 
+    <div class="playlist-box">
+      <div class="playlist-box-head">
+        <!-- Nutzt dasselbe Coverbild wie oben -->
+        <img class="playlist-box-cover" src="cover.jpg" alt="">
+        <div>
+          <!-- NAME/INFO DEINER SPOTIFY-PLAYLIST -->
+          <div class="playlist-box-title">Take it or leave it.</div>
+          <div class="playlist-box-sub">Playlist von Jotata · 26 Songs · 1 Std. 39 Min.</div>
+        </div>
+      </div>
+      <div id="playlistTracks"></div>
+      <!-- LINK ZU DEINER ECHTEN PLAYLIST -->
+      <a class="pl-open" href="https://open.spotify.com/playlist/5TeeY28E5D0JFtNcNLjaTx?si=3324d0733e514225" target="_blank" rel="noopener">
+        Auf Spotify anhören ↗
+      </a>
+    </div>
+ 
+    <!-- INSTAGRAM: eingebetteter Reel + Link zum Profil.
+         WICHTIG:
+         1) Dein Account muss auf öffentlich gestellt sein, sonst zeigt
+            Instagram den Embed nicht an.
+         2) Willst du einen ANDEREN Reel zeigen, gehe zu dem Reel auf
+            instagram.com -> "..." -> "Einbetten" -> den kompletten
+            <blockquote>-Code kopieren und den Block unten ersetzen.
+         3) Trage deinen Nutzernamen im Link ganz unten ein
+            (aktuell: DEIN_USERNAME als Platzhalter). -->
+    <div class="insta-box">
+      <div class="insta-box-title">Instagram</div>
+      <div class="insta-box-sub">Reel ansehen &amp; Profil folgen</div>
+ 
+      <div class="insta-embed-wrap">
+        <blockquote class="instagram-media"
+          data-instgrm-permalink="https://www.instagram.com/reel/C3Srd5-NlL7/?utm_source=ig_web_copy_link"
+          data-instgrm-version="14"
+          style="margin:0;width:100%;">
+        </blockquote>
+      </div>
+ 
+      <!-- HIER deinen Instagram-Nutzernamen eintragen -->
+      <a class="insta-profile-link" href="https://www.instagram.com/DEIN_USERNAME/" target="_blank" rel="noopener">
+        Profil auf Instagram öffnen ↗
+      </a>
+    </div>
+  </aside>
+ 
+  <!-- ==========================================================
+       UNTEN: Now-Playing-Leiste (rein visuell, steuert nur den
+       Equalizer und den Fortschrittsbalken)
+       ========================================================== -->
+  <footer class="now-playing paused" id="nowPlaying">
+    <div class="np-info">
+      <!-- Nutzt dasselbe Coverbild wie oben -->
+      <img class="np-cover" id="npCover" src="cover.jpg" alt="">
+      <div class="np-text">
+        <div class="np-title" id="npTitle">—</div>
+        <div class="np-sub" id="npSub">—</div>
+      </div>
+    </div>
+    <div class="np-transport">
+      <div class="np-controls">
+        <button aria-label="Vorheriger Titel" id="npPrev">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button class="np-play" id="npPlayBtn" aria-label="Wiedergabe starten/pausieren">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button aria-label="Nächster Titel" id="npNext">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>
+        </button>
+      </div>
+      <div class="np-bar-row">
+        <span class="np-time" id="npStart">2019</span>
+        <div class="np-track-wrap" id="npScrub"><div class="np-progress" id="npProgress"></div></div>
+        <span class="np-time end" id="npEnd">2027</span>
+      </div>
+    </div>
+    <div class="np-right">
+      <div class="equalizer" id="eq"><span></span><span></span><span></span></div>
+    </div>
+  </footer>
+ 
+</div>
+ 
+<script>
+/* ==============================================================
+   DATEN — HIER PASST DU DEINEN LEBENSLAUF AN
+   Alles, was du im Browser siehst, kommt aus den Listen
+   "categories" und "tracks" weiter unten. Du musst für Änderungen
+   NICHT die HTML- oder CSS-Teile oben anfassen.
+   ============================================================== */
+ 
+// Die Reiter/Kategorien in der linken Seitenleiste, in dieser Reihenfolge.
+// "id"  muss zu den "cat"-Werten im tracks-Array unten passen.
+// "img" ist das kleine Cover-Thumbnail links neben dem Namen.
+// -> Aktuell sind das generierte Platzhalter-Bilder (nav-*.jpg). Lade
+//    einfach deine eigenen kleinen Bilder mit denselben Dateinamen in
+//    den GitHub-Ordner hoch, um sie auszutauschen — oder trage hier
+//    andere Dateinamen ein.
+const categories = [
+  {id:'playlist',    label:'Playlist',           img:'nav-playlist.jpg'},
+  {id:'ueberblick',  label:'Überblick',          img:'nav-ueberblick.jpg'},
+  {id:'ausbildung',  label:'Ausbildung',         img:'nav-ausbildung.jpg'},
+  {id:'erfahrung',   label:'Berufserfahrung',    img:'nav-erfahrung.jpg'},
+  {id:'skills',      label:'Skills & Sprachen',  img:'nav-skills.jpg'},
+  {id:'engagement',  label:'Ehrenamt',           img:'nav-engagement.jpg'},
+];
+ 
+// ---- DEINE SPOTIFY-PLAYLIST: Songname + Künstler ----
+// Diese Liste wird 1) oben im Reiter "Playlist" gezeigt und
+// 2) unten rechts in der Playlist-Box (dort nur die ersten 8).
+const rawPlaylist = [
+  {name:'wein in wien', artist:'Eli Preiss, prod.suki'},
+  {name:'On the Beach', artist:'DMX Krew'},
+  {name:'Polka (feat. Mathieu Boogaerts)', artist:'Mr GISCARD, Mathieu Boogaerts'},
+  {name:'Pho', artist:'Mr GISCARD'},
+  {name:'In Your Corner', artist:'Pale Jay'},
+  {name:'Ordinary Girl', artist:'GeeJay'},
+  {name:'Groovy', artist:'The Electric Connection'},
+  {name:'Daddy', artist:'Nourished by Time'},
+  {name:'No Merci', artist:'Little Simz'},
+  {name:'Rain in the South', artist:'Art Fact'},
+  // -> weitere Songs einfach nach demselben Muster ergänzen
+];
+ 
+// ---- HAUPT-DATENSATZ: jeder Eintrag ist eine "Track"-Zeile ----
+// Felder je Eintrag:
+//   cat     = zu welcher Kategorie oben er gehört (siehe "categories")
+//   title   = fett gedruckter Haupttext (Jobtitel/Songname/Skill)
+//   sub     = Zeile darunter (Unternehmen/Künstler)
+//   album   = Spalte "Album" in der Liste
+//   period  = Spalte "Zeitraum" rechts in der Liste
+//   start/end = nur für die Now-Playing-Zeitleiste unten (Jahreszahlen)
+//   bullets = Stichpunkte, die beim Aufklappen (Dropdown) erscheinen
+const tracks = [
+ 
+  // --- Abschnitt "Playlist" (wird automatisch aus rawPlaylist erzeugt) ---
+  ...rawPlaylist.map((p)=>({
+    cat:'playlist', title:p.name, sub:p.artist,
+    album:'Take it or leave it.', period:'', start:2026, end:2026.1,
+    bullets:[`Künstler: ${p.artist}`, 'Enthalten in der Playlist „Take it or leave it." von Jotata']
+  })),
+ 
+  // --- Abschnitt "Überblick" ---
+  {
+    cat:'ueberblick', title:'Josephine von Plettenberg', sub:'Werkstudentin · Strategy & Digital Business',
+    album:'Profil', period:'2026', start:2019, end:2027,
+    bullets:[
+      'M.Sc. Strategy and Digital Business, ESCP Business School (Berlin & Paris), Ø 1,3',
+      'B.Sc. Economics, Universität Bonn, Abschlussnote 2,4',
+      'Erfahrung aus Strategieberatung, E-Commerce, Forschung und Kundenkontakt',
+      'Sprachen: Deutsch (C2), Englisch (C1), Französisch (B2)'
+    ]
+  },
+ 
+  // --- Abschnitt "Ausbildung" ---
+  {
+    cat:'ausbildung', title:'M.Sc. Strategy and Digital Business', sub:'ESCP Business School — Berlin & Paris',
+    album:'Ausbildung', period:'2025–2027', start:2025, end:2027,
+    bullets:[
+      'Notenschnitt: 1,3 (US-GPA: 3,9)',
+      'Schwerpunkte: Digitalisation and Society, Managing Innovation, Strategic Management, Business Transformation, Data & AI Driven Business',
+      'Workshop: Disruptive Skills (Präsentation)'
+    ]
+  },
+  {
+    cat:'ausbildung', title:'B.Sc. Economics', sub:'Universität Bonn',
+    album:'Ausbildung', period:'2019–2024', start:2019, end:2024,
+    bullets:[
+      'Abschlussnote: 2,4',
+      'Bachelorarbeit: Messbarkeit umweltbezogenen Verhaltens — Skalen in Experimenten',
+      'Relevante Vorlesungen: Mikroökonomie, Makroökonomie, Statistik, Verhaltensökonomie',
+      'Auslandssemester: Univerzita Karlova, Prag'
+    ]
+  },
+ 
+  // --- Abschnitt "Berufserfahrung" ---
+  {
+    cat:'erfahrung', title:'Praktikantin Strategieberatung', sub:'SasserathNow — Unternehmenskommunikation',
+    album:'Berufserfahrung', period:'12/2024–05/2025', start:2024.9, end:2025.35,
+    bullets:[
+      'Eigenverantwortliche Markt- und Wettbewerbsanalysen, auch im öffentlichen Sektor',
+      'Unterstützung in der operativen Projektbearbeitung, Reports & Präsentationen',
+      'Konzeption, Dokumentation und Moderation eines internen Seminars zur Markenrelevanz beim Super Bowl'
+    ]
+  },
+  {
+    cat:'erfahrung', title:'Social-Media- & Web-Assistentin', sub:'Mai-Lampen — E-Commerce',
+    album:'Berufserfahrung', period:'08/2024–04/2025', start:2024.6, end:2025.25,
+    bullets:[
+      'Kundenorientierte Content-Erstellung und Multichannel-Kommunikation',
+      'Aufbau und Optimierung der Webshop-Funktionalitäten'
+    ]
+  },
+  {
+    cat:'erfahrung', title:'Stipendiatin / NGO Intern', sub:'Engagement Global — ASA-Programm',
+    album:'Berufserfahrung', period:'04/2025–06/2025', start:2025.25, end:2025.4,
+    bullets:[
+      'Recherche zur deutschen Bekleidungskultur und Zielgruppenanalyse',
+      'Interkulturelle Kommunikation und Koordination, München und Kamerun'
+    ]
+  },
+  {
+    cat:'erfahrung', title:'Wissenschaftliche Hilfskraft', sub:'Max-Planck-Institut zur Erforschung von Gemeinschaftsgütern',
+    album:'Berufserfahrung', period:'10/2023–09/2024', start:2023.8, end:2024.7,
+    bullets:[
+      'Operative Unterstützung bei Durchführung, Dokumentation und Auswertung verhaltensökonomischer Experimente',
+      'Präzise Datenerfassung und Analyse von Entscheidungsprozessen und Gruppendynamiken'
+    ]
+  },
+  {
+    cat:'erfahrung', title:'Service & Eventmanagement', sub:'Messen, Veranstaltungen & Hochzeiten',
+    album:'Berufserfahrung', period:'seit 2016', start:2016, end:2026,
+    bullets:[
+      'Servicekraft bei privaten Veranstaltungen und der Luxusmesse „Landpartie" in Adendorf',
+      'Organisatorische Aufgaben im Eventmanagement, Koordination am Veranstaltungstag, Abstimmung mit Zulieferern',
+      'Zuverlässige, selbstständige Arbeitsweise auch unter Zeitdruck'
+    ]
+  },
+  {
+    cat:'erfahrung', title:'Kundenberatung & Service', sub:'TeeGschwendner',
+    album:'Berufserfahrung', period:'10/2019–08/2020', start:2019.8, end:2020.6,
+    bullets:['Direkter Kundenservice, individuelle Beratung zu den Spezialitäten']
+  },
+ 
+  // --- Abschnitt "Skills & Sprachen" ---
+  {
+    cat:'skills', title:'MS Office', sub:'Word, Excel, Outlook',
+    album:'Skills', period:'Erfahren', start:2026,end:2026.1,
+    bullets:['Erfahren im Microsoft-Office-Paket']
+  },
+  {
+    cat:'skills', title:'Python', sub:'Programmierung',
+    album:'Skills', period:'Grundkenntnisse', start:2026,end:2026.1,
+    bullets:['Grundkenntnisse in Python']
+  },
+  {
+    cat:'skills', title:'HTML', sub:'Web',
+    album:'Skills', period:'Grundkenntnisse', start:2026,end:2026.1,
+    bullets:['Grundkenntnisse in HTML']
+  },
+  {
+    cat:'skills', title:'R (Data Science)', sub:'Statistik/Programmierung',
+    album:'Skills', period:'Grundkenntnisse', start:2026,end:2026.1,
+    bullets:['Grundkenntnisse in R']
+  },
+  {
+    cat:'skills', title:'Deutsch', sub:'Sprache',
+    album:'Sprachen', period:'C2', start:2026,end:2026.1,
+    bullets:['Muttersprachliches Niveau']
+  },
+  {
+    cat:'skills', title:'Englisch', sub:'Sprache',
+    album:'Sprachen', period:'C1', start:2026,end:2026.1,
+    bullets:['Verhandlungssicher']
+  },
+  {
+    cat:'skills', title:'Französisch', sub:'Sprache',
+    album:'Sprachen', period:'B2', start:2026,end:2026.1,
+    bullets:['Selbstständige Sprachverwendung']
+  },
+ 
+  // --- Abschnitt "Ehrenamt" ---
+  {
+    cat:'engagement', title:'Ehrenamtliche Begleiterin & Pflege', sub:'Malteser Hilfsdienst e.V.',
+    album:'Ehrenamt', period:'laufend', start:2022,end:2026,
+    bullets:['1-zu-1-Betreuung und Pflege von Menschen mit Behinderung bei internationalen Camps in Frankreich und Rumänien']
+  },
+  {
+    cat:'engagement', title:'Zukünftiges Mitglied', sub:'Art Club, Museum Barberini Potsdam',
+    album:'Ehrenamt', period:'ab 09/2026', start:2026.7,end:2027,
+    bullets:['Mitwirkung an Kunstvermittlung, Ausstellungsdialogen und Organisation von Kulturevents für junge Museumsbesucher']
+  },
+];
+ 
+/* ==============================================================
+   AB HIER: reine Anzeige-Logik.
+   Musst du normalerweise NICHT anfassen, um Inhalte zu ändern —
+   dafür reichen die Listen "categories" und "tracks" oben.
+   ============================================================== */
+ 
+let activeCat = 'playlist';
+let openIndex = -1;   // welcher Eintrag ist gerade als Dropdown aufgeklappt (-1 = keiner)
+let playing = false;
+ 
+const navEl = document.getElementById('nav');
+const trackListEl = document.getElementById('trackList');
+const trackCountEl = document.getElementById('trackCount');
+const npTitle = document.getElementById('npTitle');
+const npSub = document.getElementById('npSub');
+const npProgress = document.getElementById('npProgress');
+const npStart = document.getElementById('npStart');
+const npEnd = document.getElementById('npEnd');
+const nowPlaying = document.getElementById('nowPlaying');
+const playlistTracksEl = document.getElementById('playlistTracks');
+ 
+// Baut die Buttons in der linken Seitenleiste aus "categories" auf,
+// inkl. kleinem Cover-Thumbnail vor jedem Namen.
+function renderNav(){
+  navEl.innerHTML = categories.map(c => `
+    <li>
+      <button data-cat="${c.id}" class="${c.id===activeCat?'active':''}">
+        <img class="nav-thumb" src="${c.img}" alt="">
+        <span>${c.label}</span>
+      </button>
+    </li>`).join('');
+  navEl.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activeCat = btn.dataset.cat;
+      openIndex = -1;
+      renderNav();
+      renderTracks();
+    });
+  });
+}
+ 
+// Gibt nur die Einträge der aktuell ausgewählten Kategorie zurück
+function currentList(){ return tracks.filter(t=>t.cat===activeCat); }
+ 
+// Baut die Tracklist in der Mitte auf — inkl. Dropdown-Inhalt je Zeile
+function renderTracks(){
+  const list = currentList();
+  trackCountEl.textContent = tracks.length;
+ 
+  trackListEl.innerHTML = list.map((t,i)=>`
+    <li class="track-item ${i===openIndex?'open':''}">
+      <div class="track" data-i="${i}" tabindex="0">
+        <span class="idx">${i+1}</span>
+        <div class="track-main">
+          <span class="track-title">${t.title}</span>
+          <span class="track-sub">${t.sub}</span>
+        </div>
+        <span class="track-tag">${t.album}</span>
+        <span class="track-dur">${t.period}</span>
+        <svg class="track-chevron" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+      </div>
+      <div class="track-detail">
+        <ul>${t.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+      </div>
+    </li>`).join('');
+ 
+  trackListEl.querySelectorAll('.track').forEach(row=>{
+    const toggle = ()=>{
+      const i = parseInt(row.dataset.i,10);
+      openIndex = (openIndex === i) ? -1 : i;
+      renderTracks();
+      if(openIndex !== -1) updateNowPlaying();
+    };
+    row.addEventListener('click', toggle);
+    row.addEventListener('keypress', e=>{ if(e.key==='Enter') toggle(); });
+  });
+}
+ 
+// Aktualisiert die Now-Playing-Leiste unten mit dem gerade aufgeklappten Eintrag
+function updateNowPlaying(){
+  const list = currentList();
+  const t = list[openIndex];
+  if(!t) return;
+  npTitle.textContent = t.title;
+  npSub.textContent = t.sub;
+  npStart.textContent = Math.floor(t.start);
+  npEnd.textContent = Math.floor(t.end);
+  npProgress.style.width = playing ? '100%' : '0%';
+}
+ 
+// Füllt die Playlist-Box unten rechts (erste 8 Songs)
+function renderPlaylistTracks(){
+  playlistTracksEl.innerHTML = rawPlaylist.slice(0,8).map(t => `
+    <div class="pl-track">
+      <span class="pl-track-name">${t.name}</span>
+      <span class="pl-track-artist">${t.artist}</span>
+    </div>`).join('');
+}
+ 
+// Play/Pause: rein optisch, steuert nur Equalizer + Fortschrittsbalken
+function setPlaying(state){
+  playing = state;
+  nowPlaying.classList.toggle('paused', !playing);
+  document.getElementById('playIcon').innerHTML = playing
+    ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
+    : '<path d="M8 5v14l11-7z"/>';
+  updateNowPlaying();
+}
+ 
+document.getElementById('playToggle').addEventListener('click', ()=> setPlaying(!playing));
+document.getElementById('npPlayBtn').addEventListener('click', ()=> setPlaying(!playing));
+document.getElementById('npNext').addEventListener('click', ()=>{
+  const list = currentList();
+  openIndex = (openIndex+1) % list.length;
+  renderTracks();
+  updateNowPlaying();
+});
+document.getElementById('npPrev').addEventListener('click', ()=>{
+  const list = currentList();
+  openIndex = (openIndex-1+list.length) % list.length;
+  renderTracks();
+  updateNowPlaying();
+});
+ 
+renderNav();
+renderTracks();
+renderPlaylistTracks();
+</script>
+ 
+<!-- Offizielles Instagram-Skript: rendert die <blockquote class="instagram-media">
+     oben rechts als echten, abspielbaren Reel-Embed. Muss nach dem blockquote
+     im HTML stehen, sonst muss man window.instgrm.Embeds.process() manuell aufrufen. -->
+<script async src="//www.instagram.com/embed.js"></script>
+</body>
+</html>
