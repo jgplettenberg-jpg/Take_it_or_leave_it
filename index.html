@@ -241,7 +241,7 @@
       <!-- COVERBILD: lade dein eigenes Bild z.B. als "cover.jpg" in
            denselben GitHub-Ordner wie diese Datei hoch und trage den
            Dateinamen hier ein (Groß-/Kleinschreibung muss passen!). -->
-      <img class="cover" src="cover.jpg" alt="Albumcover">
+      <img class="cover" id="mainCover" src="cover.jpg" alt="Albumcover">
  
       <div>
         <div class="ph-eyebrow">PLAYLIST</div>
@@ -578,6 +578,13 @@ const npStart = document.getElementById('npStart');
 const npEnd = document.getElementById('npEnd');
 const nowPlaying = document.getElementById('nowPlaying');
 const playlistTracksEl = document.getElementById('playlistTracks');
+
+ // Tauscht das große Cover in der Mitte gegen das Bild der aktuell
+// ausgewählten Kategorie aus (nutzt dasselbe "img" wie das Sidebar-Thumbnail).
+function updateMainCover(){
+  const c = categories.find(c => c.id === activeCat);
+  if(c) mainCoverEl.src = c.img;
+}
  
 // Baut die Buttons in der linken Seitenleiste aus "categories" auf,
 // inkl. kleinem Cover-Thumbnail vor jedem Namen.
