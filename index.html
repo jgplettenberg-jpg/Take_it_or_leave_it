@@ -1,3 +1,6 @@
+
+
+Index · HTML
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -17,7 +20,7 @@
     --text:#ffffff;             /* Haupttextfarbe */
     --text-dim:#a7a7a7;         /* etwas hellerer Grauton für Nebentext */
     --text-faint:#6a6a6a;       /* sehr blasser Grauton für Labels */
-    --cobalt:#1E3A8A;           /* Kobaltblau — Verlauf oben, Spotify-Code-Hintergrund */
+    --cobalt:#1E3A8A;           /* Kobaltblau — Verlauf oben im Hauptbereich */
     --cobalt-deep:#0f1f52;      /* dunkleres Kobaltblau — Start des Hintergrund-Verlaufs */
     --accent:#DBFF00;           /* Akzentfarbe Gelb — Buttons, aktive Zustände, Fortschrittsbalken */
     --accent-ink:#101018;       /* dunkle Schrift-/Icon-Farbe, die auf der gelben Akzentfarbe verwendet wird */
@@ -36,10 +39,14 @@
  
   /* ==========================================================
      GESAMTLAYOUT: 3 Spalten (links / Mitte / rechts) + unten die Leiste
+     Spaltenbreiten hier anpassen, falls dir das Verhältnis nicht gefällt.
      ========================================================== */
   .app{
     display:grid;
-    grid-template-columns:240px 1fr 420px; /* Sidebar | Hauptbereich | rechte Spalte */
+    /* Sidebar | Hauptbereich | rechte Spalte
+       links wurde um ca. 1cm verbreitert (240px -> 278px),
+       rechts dafür um ca. 1cm schmaler gemacht (420px -> 382px) */
+    grid-template-columns:278px 1fr 382px;
     grid-template-rows:1fr auto;
     height:100vh;
     gap:8px;
@@ -63,7 +70,7 @@
   .nav{list-style:none;margin:0;padding:0;}
   .nav-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-faint);padding:12px 12px 8px;}
  
-  /* Jeder Reiter hat jetzt links ein kleines "Playlist-Cover" (Thumbnail) */
+  /* Jeder Reiter hat links ein kleines "Playlist-Cover" (Thumbnail) */
   .nav button{all:unset;display:flex;align-items:center;gap:12px;width:100%;padding:7px 10px;
     border-radius:6px;color:var(--text-dim);font-size:14px;cursor:pointer;
     border-left:3px solid transparent;}
@@ -97,10 +104,6 @@
     box-shadow:0 8px 20px rgba(219,255,0,.35);}
   .play-btn:focus-visible{outline:2px solid #fff;outline-offset:3px;}
   .play-btn svg{width:22px;height:22px;fill:var(--accent-ink);}
- 
-  .scan-card{display:flex;align-items:center;gap:10px;margin-left:auto;}
-  .scan-card img{width:150px;border-radius:4px;background:var(--cobalt);padding:2px;}
-  .scan-label{font-size:10px;color:var(--text-faint);text-align:center;text-transform:uppercase;letter-spacing:.5px;margin-top:4px;}
  
   .track-list-head{display:grid;grid-template-columns:32px 1fr 210px 130px 24px;gap:16px;
     padding:0 12px 8px;border-bottom:1px solid var(--divider);color:var(--text-faint);
@@ -205,7 +208,6 @@
     .nav button{white-space:nowrap;}
     .main{grid-row:2;}
     .playlist-header{flex-wrap:wrap;}
-    .scan-card{margin-left:0;}
     .now-playing{flex-wrap:wrap;}
     .np-right{display:none;}
   }
@@ -218,7 +220,7 @@
        LINKE SEITENLEISTE
        Name/Untertitel hier direkt im HTML ändern.
        Die Kategorien-Buttons (inkl. kleinem Cover-Thumbnail) werden
-       weiter unten im <script>-Teil aus der Liste "categories" erzeugt.
+       weiter unten im JavaScript-Teil aus der Liste "categories" erzeugt.
        ========================================================== -->
   <nav class="sidebar" aria-label="Lebenslauf-Kategorien">
     <div class="brand">
@@ -233,33 +235,36 @@
   </nav>
  
   <!-- ==========================================================
-       MITTE: Cover, Titel, Tracklist mit Dropdowns
+       MITTE: Cover, Titel, Beschreibungstext, Tracklist mit Dropdowns.
+       Cover-Bild UND Beschreibungstext wechseln automatisch, sobald du
+       links eine andere Kategorie anklickst (siehe updateHeader() im
+       JavaScript-Teil unten).
        ========================================================== -->
   <main class="main">
     <div class="playlist-header">
  
-      <!-- COVERBILD: lade dein eigenes Bild z.B. als "cover.jpg" in
-           denselben GitHub-Ordner wie diese Datei hoch und trage den
-           Dateinamen hier ein (Groß-/Kleinschreibung muss passen!). -->
+      <!-- COVERBILD: wird automatisch passend zur ausgewählten Kategorie
+           gewechselt. Der Dateiname hier ("cover.jpg") ist nur der
+           Startzustand beim ersten Laden — die eigentliche Steuerung
+           passiert über das "img"-Feld pro Kategorie weiter unten. -->
       <img class="cover" id="mainCover" src="cover.jpg" alt="Albumcover">
  
       <div>
-        <div class="ph-eyebrow">PLAYLIST</div>
-        <!-- DEIN NAME -->
+        <!-- Label über dem Namen: wechselt automatisch zum Namen der
+             ausgewählten Kategorie (z.B. "AUSBILDUNG", "SKILLS & SPRACHEN"). -->
+        <div class="ph-eyebrow" id="phEyebrow">PLAYLIST</div>
+ 
+        <!-- DEIN NAME: bleibt immer gleich, unabhängig von der Kategorie -->
         <h1 class="ph-title">Josephine von Plettenberg</h1>
+ 
         <!-- KURZE ZEILE UNTER DEM NAMEN -->
         <div class="ph-meta"><b>Werkstudentin</b> · M.Sc. Strategy &amp; Digital Business, ESCP · <span id="trackCount"></span> Titel</div>
-        <!-- KURZBESCHREIBUNG / ABOUT-TEXT -->
-        <p class="about-line">M.Sc. Strategy and Digital Business (ESCP Berlin/Paris, Ø 1,3) und B.Sc. Economics (Uni Bonn). Erfahrung aus Strategieberatung, E-Commerce, wissenschaftlicher Forschung und jahrelangem Kundenkontakt im Event- &amp; Musikbereich.</p>
-      </div>
  
-      <!-- SPOTIFY-CODE: lade dein Code-Bild z.B. als "spotify-code.png"
-           in denselben Ordner hoch und trage den Dateinamen hier ein. -->
-      <div class="scan-card">
-        <div>
-          <img src="spotify-code.png" alt="Spotify Code zur Playlist Take it or leave it.">
-          <div class="scan-label">Scan for playlist</div>
-        </div>
+        <!-- BESCHREIBUNGSTEXT: wechselt automatisch zur Zusammenfassung
+             der ausgewählten Kategorie. Der Text hier ist nur der
+             Startzustand — die eigentlichen Texte stehen im
+             "summary"-Feld pro Kategorie weiter unten im Script. -->
+        <p class="about-line" id="aboutLine">M.Sc. Strategy and Digital Business (ESCP Berlin/Paris, Ø 1,3) und B.Sc. Economics (Uni Bonn). Erfahrung aus Strategieberatung, E-Commerce, wissenschaftlicher Forschung und jahrelangem Kundenkontakt im Event- &amp; Musikbereich.</p>
       </div>
     </div>
  
@@ -273,12 +278,14 @@
       <span>#</span><span>Titel</span><span>Album</span><span style="text-align:right;">Zeitraum</span><span></span>
     </div>
     <!-- Diese Liste wird automatisch aus dem "tracks"-Array unten befüllt.
-         Klick auf eine Zeile klappt die Stichpunkte direkt darunter auf. -->
+         Klick auf eine Zeile klappt die Stichpunkte direkt darunter auf
+         (Dropdown-Prinzip statt einer separaten Detailkarte). -->
     <ul class="track-list" id="trackList"></ul>
   </main>
  
   <!-- ==========================================================
-       RECHTS: feste Box mit deiner echten Spotify-Playlist
+       RECHTS: feste Box mit deiner echten Spotify-Playlist +
+       Instagram-Karte. Bleibt bei jeder Kategorie unverändert stehen.
        ========================================================== -->
   <aside class="queue" aria-label="Playlist">
     <h3>Meine Playlist</h3>
@@ -308,8 +315,9 @@
          2) Willst du einen ANDEREN Reel zeigen, gehe zu dem Reel auf
             instagram.com -> "..." -> "Einbetten" -> den kompletten
             <blockquote>-Code kopieren und den Block unten ersetzen.
-         3) Trage deinen Nutzernamen im Link ganz unten ein
-            (aktuell: DEIN_USERNAME als Platzhalter). -->
+         3) Der Profil-Link unten zeigt bereits auf dein Profil
+            (_josephineplet_). Ändere ihn hier, falls sich dein
+            Nutzername mal ändert. -->
     <div class="insta-box">
       <div class="insta-box-title">Instagram</div>
       <div class="insta-box-sub">Reel ansehen &amp; Profil folgen</div>
@@ -322,7 +330,6 @@
         </blockquote>
       </div>
  
-      <!-- HIER deinen Instagram-Nutzernamen eintragen -->
       <a class="insta-profile-link" href="https://www.instagram.com/_josephineplet_/" target="_blank" rel="noopener">
         Profil auf Instagram öffnen ↗
       </a>
@@ -331,7 +338,7 @@
  
   <!-- ==========================================================
        UNTEN: Now-Playing-Leiste (rein visuell, steuert nur den
-       Equalizer und den Fortschrittsbalken)
+       Equalizer und den Fortschrittsbalken — keine echte Wiedergabe)
        ========================================================== -->
   <footer class="now-playing paused" id="nowPlaying">
     <div class="np-info">
@@ -376,24 +383,38 @@
    ============================================================== */
  
 // Die Reiter/Kategorien in der linken Seitenleiste, in dieser Reihenfolge.
-// "id"  muss zu den "cat"-Werten im tracks-Array unten passen.
-// "img" ist das kleine Cover-Thumbnail links neben dem Namen.
-// -> Aktuell sind das generierte Platzhalter-Bilder (nav-*.jpg). Lade
-//    einfach deine eigenen kleinen Bilder mit denselben Dateinamen in
-//    den GitHub-Ordner hoch, um sie auszutauschen — oder trage hier
-//    andere Dateinamen ein.
+// "id"      muss zu den "cat"-Werten im tracks-Array unten passen.
+// "img"     ist sowohl das kleine Cover-Thumbnail links neben dem Namen
+//           ALS AUCH das große Cover in der Mitte, das automatisch
+//           wechselt, sobald du auf eine Kategorie klickst.
+// "summary" ist der Beschreibungstext, der oben neben dem großen Cover
+//           erscheint und ebenfalls automatisch mitwechselt.
+//
+// WICHTIG zu den Bilddateien: "playlist" nutzt bewusst dein echtes
+// "cover.jpg". "ueberblick" nutzt bewusst "nav-playlist.jpg" (nicht
+// "nav-ueberblick.jpg") — das ist Absicht, bitte so beibehalten.
+// Für die anderen Kategorien sind es die generierten Platzhalter
+// (nav-*.jpg). Lade einfach deine eigenen Bilder mit denselben
+// Dateinamen in den GitHub-Ordner hoch, um sie auszutauschen — oder
+// trage hier andere Dateinamen ein.
 const categories = [
-  {id:'playlist',    label:'Playlist',           img:'cover.jpg'},
-  {id:'ueberblick',  label:'Überblick',          img:'nav-playlist.jpg'},
-  {id:'ausbildung',  label:'Ausbildung',         img:'nav-ausbildung.jpg'},
-  {id:'erfahrung',   label:'Berufserfahrung',    img:'nav-erfahrung.jpg'},
-  {id:'skills',      label:'Skills & Sprachen',  img:'nav-skills.jpg'},
-  {id:'engagement',  label:'Ehrenamt',           img:'nav-engagement.jpg'},
+  {id:'playlist',    label:'Playlist',           img:'cover.jpg',
+    summary:'Die Songs, die mich gerade begleiten — für alle bei euch, die Musik genauso lieben wie ich.'},
+  {id:'ueberblick',  label:'Überblick',          img:'nav-playlist.jpg',
+    summary:'M.Sc. Strategy and Digital Business (ESCP Berlin/Paris, Ø 1,3) und B.Sc. Economics (Uni Bonn). Erfahrung aus Strategieberatung, E-Commerce, wissenschaftlicher Forschung und jahrelangem Kundenkontakt im Event- & Musikbereich.'},
+  {id:'ausbildung',  label:'Ausbildung',         img:'nav-ausbildung.jpg',
+    summary:'M.Sc. Strategy and Digital Business an der ESCP Business School (Berlin & Paris, Ø 1,3) sowie B.Sc. Economics an der Universität Bonn, inklusive Auslandssemester in Prag.'},
+  {id:'erfahrung',   label:'Berufserfahrung',    img:'nav-erfahrung.jpg',
+    summary:'Praktische Stationen in Strategieberatung, E-Commerce, wissenschaftlicher Forschung sowie jahrelanger Kundenkontakt im Event- und Messebereich.'},
+  {id:'skills',      label:'Skills & Sprachen',  img:'nav-skills.jpg',
+    summary:'Deutsch (C2), Englisch (C1) und Französisch (B2), dazu Grundkenntnisse in Python, HTML und R sowie erfahrener Umgang mit MS Office.'},
+  {id:'engagement',  label:'Ehrenamt',           img:'nav-engagement.jpg',
+    summary:'Ehrenamtliches Engagement beim Malteser Hilfsdienst e.V. sowie ab September 2026 im Art Club des Museum Barberini Potsdam.'},
 ];
  
 // ---- DEINE SPOTIFY-PLAYLIST: Songname + Künstler ----
-// Diese Liste wird 1) oben im Reiter "Playlist" gezeigt und
-// 2) unten rechts in der Playlist-Box (dort nur die ersten 8).
+// Diese Liste wird 1) oben im Reiter "Playlist" als Tracklist gezeigt und
+// 2) unten rechts in der Playlist-Box (dort nur die ersten 8 Songs).
 const rawPlaylist = [
   {name:'wein in wien', artist:'Eli Preiss, prod.suki'},
   {name:'On the Beach', artist:'DMX Krew'},
@@ -579,12 +600,19 @@ const npEnd = document.getElementById('npEnd');
 const nowPlaying = document.getElementById('nowPlaying');
 const playlistTracksEl = document.getElementById('playlistTracks');
 const mainCoverEl = document.getElementById('mainCover');
-
- // Tauscht das große Cover in der Mitte gegen das Bild der aktuell
-// ausgewählten Kategorie aus (nutzt dasselbe "img" wie das Sidebar-Thumbnail).
-function updateMainCover(){
+const phEyebrowEl = document.getElementById('phEyebrow');
+const aboutLineEl = document.getElementById('aboutLine');
+ 
+// Tauscht das große Cover in der Mitte UND den Beschreibungstext daneben
+// gegen die Werte der aktuell ausgewählten Kategorie aus (img + summary).
+// Wird 1) beim ersten Laden der Seite aufgerufen und 2) jedes Mal, wenn
+// links auf eine andere Kategorie geklickt wird.
+function updateHeader(){
   const c = categories.find(c => c.id === activeCat);
-  if(c) mainCoverEl.src = c.img;
+  if(!c) return;
+  mainCoverEl.src = c.img;
+  phEyebrowEl.textContent = c.label.toUpperCase();
+  aboutLineEl.textContent = c.summary;
 }
  
 // Baut die Buttons in der linken Seitenleiste aus "categories" auf,
@@ -603,7 +631,7 @@ function renderNav(){
       openIndex = -1;
       renderNav();
       renderTracks();
-      updateMainCover();
+      updateHeader();
     });
   });
 }
@@ -691,10 +719,11 @@ document.getElementById('npPrev').addEventListener('click', ()=>{
   updateNowPlaying();
 });
  
+// ---- Initialisierung beim ersten Laden der Seite ----
 renderNav();
 renderTracks();
 renderPlaylistTracks();
-updateMainCover();
+updateHeader();
 </script>
  
 <!-- Offizielles Instagram-Skript: rendert die <blockquote class="instagram-media">
@@ -703,3 +732,7 @@ updateMainCover();
 <script async src="//www.instagram.com/embed.js"></script>
 </body>
 </html>
+ 
+
+
+
